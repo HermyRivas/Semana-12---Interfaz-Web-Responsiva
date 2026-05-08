@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>El Salvador — Tierra de Volcanes y Mar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── CSS Variables ─── */
+    :root {
+      --azul:       #1a3a5c;
+      --azul-medio: #1e5f8a;
+      --turquesa:   #0fa3b1;
+      --dorado:     #f4a623;
+      --crema:      #fdf6ec;
+      --blanco:     #ffffff;
+      --gris-suave: #f0ebe3;
+      --texto:      #1c1c1c;
+      --texto-medio:#4a4a4a;
+      --sombra:     0 8px 32px rgba(26,58,92,0.15);
+      --radius:     14px;
+      --transicion: 0.4s cubic-bezier(.25,.8,.25,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(26,58,92,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+      transition: background var(--transicion);
+    }
+
+    .navbar.scrolled {
+      background: rgba(26,58,92,1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--blanco);
+    }
+
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--dorado);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text span { color: var(--dorado); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+      transition: all 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--blanco);
+      background: rgba(244,166,35,0.2);
+    }
+
+    .nav-cta {
+      background: var(--dorado) !important;
+      color: var(--azul) !important;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: #e8950f !important;
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--blanco);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 6% 60px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(160deg, rgba(26,58,92,0.88) 0%, rgba(15,163,177,0.55) 60%, rgba(244,166,35,0.3) 100%),
+        url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(244,166,35,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 720px;
+      animation: heroFade 1.2s ease both;
+    }
+
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(244,166,35,0.2);
+      border: 1px solid rgba(244,166,35,0.5);
+      color: var(--dorado);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      color: var(--blanco);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--dorado);
+      display: block;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.85);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 38px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--dorado);
+      color: var(--azul);
+      padding: 14px 34px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover {
+      background: #e8950f;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(244,166,35,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--blanco);
+      padding: 13px 32px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blanco);
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(6px); }
+    }
+
+    .scroll-arrow { font-size: 1.2rem; }
+
+    /* ─── SECTIONS SHARED ─── */
+    section { padding: 90px 6%; }
+
+    .section-label {
+      display: inline-block;
+      color: var(--turquesa);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--azul);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--texto-medio);
+      font-size: 1.02rem;
+      font-weight: 300;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ─── GALERÍA ─── */
+    #galeria { background: var(--gris-suave); }
+
+    .galeria-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .galeria-header .section-sub { margin: 0 auto; }
+
+    /* FILTROS */
+    .filtros {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .filtro-btn {
+      background: transparent;
+      border: 1.5px solid #ccc;
+      color: var(--texto-medio);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .filtro-btn.activo,
+    .filtro-btn:hover {
+      background: var(--azul);
+      border-color: var(--azul);
+      color: var(--blanco);
+    }
+
+    /* GRID */
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 26px;
+    }
+
+    /* TARJETA */
+    .tarjeta {
+      background: var(--blanco);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      transition: transform var(--transicion), box-shadow var(--transicion);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(26,58,92,0.22);
+    }
+
+    .tarjeta-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .tarjeta:hover .tarjeta-img {
+      transform: scale(1.07);
+    }
+
+    .tarjeta-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 210px;
+      background: linear-gradient(180deg, transparent 40%, rgba(26,58,92,0.6) 100%);
+      opacity: 0;
+      transition: opacity var(--transicion);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+
+    .tarjeta:hover .tarjeta-overlay { opacity: 1; }
+
+    .tarjeta-overlay-badge {
+      background: var(--dorado);
+      color: var(--azul);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .tarjeta-body { padding: 22px; }
+
+    .tarjeta-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--turquesa);
+      margin-bottom: 6px;
+    }
+
+    .tarjeta-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--azul);
+      margin-bottom: 8px;
+    }
+
+    .tarjeta-desc {
+      font-size: 0.875rem;
+      color: var(--texto-medio);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .tarjeta-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tarjeta-info {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--texto-medio);
+    }
+
+    .tarjeta-estrellas {
+      color: var(--dorado);
+      font-size: 0.8rem;
+    }
+
+    /* Ocultar tarjetas filtradas */
+    .tarjeta.oculta {
+      display: none;
+    }
+
+    /* ─── INFORMACIÓN ─── */
+    #info {
+      background: var(--blanco);
+    }
+
+    .info-wrap {
+      display: flex;
+      gap: 60px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .info-texto {
+      flex: 1 1 320px;
+    }
+
+    .info-texto .section-sub {
+      max-width: 100%;
+      margin-top: 0;
+    }
+
+    .info-texto p {
+      color: var(--texto-medio);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-top: 16px;
+    }
+
+    .datos-grid {
+      flex: 1 1 320px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .dato-card {
+      background: var(--gris-suave);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      flex: 1 1 140px;
+      border-left: 4px solid var(--turquesa);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .dato-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra);
+    }
+
+    .dato-icono { font-size: 1.6rem; margin-bottom: 8px; }
+
+    .dato-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--azul);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .dato-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--texto-medio);
+      letter-spacing: 0.5px;
+    }
+
+    /* ─── MAPA INTERACTIVO ─── */
+    #mapa {
+      background: var(--azul);
+      color: var(--blanco);
+      padding: 90px 6%;
+    }
+
+    #mapa .section-title { color: var(--blanco); }
+    #mapa .section-sub   { color: rgba(255,255,255,0.75); }
+
+    .mapa-wrap {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-top: 48px;
+    }
+
+    .mapa-container {
+      flex: 1 1 340px;
+      min-height: 320px;
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* SVG mapa simplificado de El Salvador */
+    .mapa-svg { width: 100%; height: auto; }
+
+    .zona-punto {
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .zona-punto circle { transition: r 0.2s, fill 0.2s; }
+    .zona-punto:hover circle { r: 10; fill: var(--dorado); }
+    .zona-punto text { pointer-events: none; }
+
+    .mapa-info-panel {
+      flex: 1 1 280px;
+    }
+
+    .mapa-destino {
+      background: rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .mapa-destino:hover,
+    .mapa-destino.activo {
+      background: rgba(15,163,177,0.2);
+      border-color: var(--turquesa);
+    }
+
+    .mapa-destino h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      margin-bottom: 5px;
+    }
+
+    .mapa-destino p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.5;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0f2338;
+      color: rgba(255,255,255,0.75);
+      padding: 60px 6% 30px;
+    }
+
+    .footer-top {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 30px;
+    }
+
+    .footer-brand { flex: 1 1 220px; }
+
+    .footer-brand .logo { margin-bottom: 14px; }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-links { flex: 0 0 auto; }
+
+    .footer-links h5 {
+      color: var(--blanco);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .footer-links ul { list-style: none; }
+
+    .footer-links li { margin-bottom: 8px; }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.87rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--dorado); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .social-btn:hover {
+      background: var(--dorado);
+      transform: translateY(-3px);
+    }
+
+    /* ─── RESPONSIVIDAD ─── */
+    @media (max-width: 900px) {
+      .galeria-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hamburger { display: flex; }
+
+      nav {
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: var(--azul);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 6%;
+        gap: 4px;
+        transform: translateY(-110%);
+        transition: transform 0.35s ease;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      }
+
+      nav.abierto { transform: translateY(0); }
+
+      nav a {
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-size: 1rem;
+      }
+
+      .hero h1 { font-size: 2.4rem; }
+
+      .galeria-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-wrap { flex-direction: column; }
+
+      .mapa-wrap { flex-direction: column; }
+
+      section { padding: 60px 5%; }
+
+      .footer-top { flex-direction: column; gap: 30px; }
+
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ─── ANIMACIONES ENTRADA ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Retraso en cascada */
+    .reveal:nth-child(2) { transition-delay: 0.1s; }
+    .reveal:nth-child(3) { transition-delay: 0.2s; }
+    .reveal:nth-child(4) { transition-delay: 0.3s; }
+    .reveal:nth-child(5) { transition-delay: 0.4s; }
+    .reveal:nth-child(6) { transition-delay: 0.5s; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<header class="navbar" id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">🌋</div>
+    <span class="logo-text">El <span>Salvador</span></span>
+  </a>
+
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav id="nav">
+    <a href="#galeria">Destinos</a>
+    <a href="#info">El País</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#galeria" class="nav-cta">Explorar</a>
+  </nav>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <span class="hero-badge">🇸🇻 Centroamérica</span>
+    <h1>
+      Descubre El Salvador
+      <em>Tierra de Volcanes y Mar</em>
+    </h1>
+    <p>
+      Un país pequeño con un corazón gigante. Volcanes imponentes, playas de olas perfectas,
+      pueblos coloniales y una cultura llena de sabor y calidez.
+    </p>
+    <div class="hero-btns">
+      <a href="#galeria" class="btn-primary">Ver Destinos</a>
+      <a href="#info" class="btn-outline">Conocer más</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <span class="scroll-arrow">↓</span>
+  </div>
+</section>
+
+<!-- ─── GALERÍA ─── -->
+<section id="galeria">
+  <div class="galeria-header">
+    <span class="section-label">Destinos destacados</span>
+    <h2 class="section-title">Lugares que te robarán el corazón</h2>
+    <p class="section-sub">
+      Desde volcanes hasta costas de clase mundial, El Salvador guarda joyas naturales y culturales que muy pocos han descubierto.
+    </p>
+
+    <!-- FILTROS INTERACTIVOS -->
+    <div class="filtros">
+      <button class="filtro-btn activo" data-filtro="todos">Todos</button>
+      <button class="filtro-btn" data-filtro="naturaleza">🌿 Naturaleza</button>
+      <button class="filtro-btn" data-filtro="playa">🏄 Playa</button>
+      <button class="filtro-btn" data-filtro="cultura">🏛️ Cultura</button>
+      <button class="filtro-btn" data-filtro="aventura">⛰️ Aventura</button>
+    </div>
+  </div>
+
+  <div class="galeria-grid">
+
+    <div class="tarjeta reveal" data-cat="aventura">
+      <div style="overflow:hidden; height:210px;">
+        <img class="tarjeta-img" src="https://images.unsplash.com/photo-1604400873001-f0f2f0b4c58d?w=600&q=80" alt="Volcán Santa Ana"/>
+        <div class="tarjeta-overlay">
+          <span class="tarjeta-overlay-badge">Aventura</span>
+        </div>
+      </div>
+      <div class="tarjeta-body">
+        <p class="tarjeta-cat">Volcán · Aventura</p>
+        <h3 class="tarjeta-titulo">Volcán Santa Ana (Ilamatepec)</h3>
+        <p class="tarjeta-desc">El volcán más alto de El Salvador con una laguna cratérica de azufre de color turquesa. Una caminata épica de 3–4 horas.</p>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-info">📍 Santa Ana</span>
+          <span class="tarjeta-estrellas">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta reveal" data-cat="playa">
+      <div style="overflow:hidden; height:210px;">
+        <img class="tarjeta-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="El Tunco"/>
+        <div class="tarjeta-overlay">
+          <span class="tarjeta-overlay-badge">Playa</span>
+        </div>
+      </div>
+      <div class="tarjeta-body">
+        <p class="tarjeta-cat">Playa · Surf</p>
+        <h3 class="tarjeta-titulo">El Tunco</h3>
+        <p class="tarjeta-desc">La playa favorita de los surfistas internacionales. Olas perfectas, ambiente vibrante y atardeceres que quitan el aliento.</p>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-info">📍 La Libertad</span>
+          <span class="tarjeta-estrellas">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta reveal" data-cat="cultura">
+      <div style="overflow:hidden; height:210px;">
+        <img class="tarjeta-img" src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?w=600&q=80" alt="Joya de Cerén"/>
+        <div class="tarjeta-overlay">
+          <span class="tarjeta-overlay-badge">Patrimonio</span>
+        </div>
+      </div>
+      <div class="tarjeta-body">
+        <p class="tarjeta-cat">Arqueología · Cultura</p>
+        <h3 class="tarjeta-titulo">Joya de Cerén</h3>
+        <p class="tarjeta-desc">Sitio arqueológico Patrimonio de la Humanidad, considerado la "Pompeya de América". Una aldea maya preservada por cenizas volcánicas.</p>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-info">📍 La Libertad</span>
+          <span class="tarjeta-estrellas">★★★★☆</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta reveal" data-cat="naturaleza">
+      <div style="overflow:hidden; height:210px;">
+        <img class="tarjeta-img" src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Lago de Coatepeque"/>
+        <div class="tarjeta-overlay">
+          <span class="tarjeta-overlay-badge">Naturaleza</span>
+        </div>
+      </div>
+      <div class="tarjeta-body">
+        <p class="tarjeta-cat">Lago · Naturaleza</p>
+        <h3 class="tarjeta-titulo">Lago de Coatepeque</h3>
+        <p class="tarjeta-desc">Un lago cratérico de aguas cristalinas rodeado de colinas y vegetación exuberante. Ideal para kayak, natación y relajarse en la naturaleza.</p>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-info">📍 Santa Ana</span>
+          <span class="tarjeta-estrellas">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta reveal" data-cat="cultura">
+      <div style="overflow:hidden; height:210px;">
+        <img class="tarjeta-img" src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80" alt="Suchitoto"/>
+        <div class="tarjeta-overlay">
+          <span class="tarjeta-overlay-badge">Colonial</span>
+        </div>
+      </div>
+      <div class="tarjeta-body">
+        <p class="tarjeta-cat">Ciudad Colonial · Arte</p>
+        <h3 class="tarjeta-titulo">Suchitoto</h3>
+        <p class="tarjeta-desc">El pueblo colonial más pintoresco del país. Calles adoquinadas, iglesias coloniales, artesanías y el hermoso lago Suchitlán.</p>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-info">📍 Cuscatlán</span>
+          <span class="tarjeta-estrellas">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta reveal" data-cat="playa">
+      <div style="overflow:hidden; height:210px;">
+        <img class="tarjeta-img" src="https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=600&q=80" alt="Costa del Sol"/>
+        <div class="tarjeta-overlay">
+          <span class="tarjeta-overlay-badge">Playa</span>
+        </div>
+      </div>
+      <div class="tarjeta-body">
+        <p class="tarjeta-cat">Playa · Relax</p>
+        <h3 class="tarjeta-titulo">Costa del Sol</h3>
+        <p class="tarjeta-desc">Una franja de arena dorada y aguas cálidas del Pacífico. El destino playero más popular de El Salvador para familias y amantes del mar.</p>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-info">📍 La Paz</span>
+          <span class="tarjeta-estrellas">★★★★☆</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta reveal" data-cat="aventura">
+      <div style="overflow:hidden; height:210px;">
+        <img class="tarjeta-img" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Cerro Verde"/>
+        <div class="tarjeta-overlay">
+          <span class="tarjeta-overlay-badge">Aventura</span>
+        </div>
+      </div>
+      <div class="tarjeta-body">
+        <p class="tarjeta-cat">Parque Nacional · Senderismo</p>
+        <h3 class="tarjeta-titulo">Parque Nacional Cerro Verde</h3>
+        <p class="tarjeta-desc">Un macizo volcánico con bosque nuboso donde conviven tres volcanes: Santa Ana, Izalco y Cerro Verde. Naturaleza única y senderos espectaculares.</p>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-info">📍 Santa Ana</span>
+          <span class="tarjeta-estrellas">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta reveal" data-cat="naturaleza">
+      <div style="overflow:hidden; height:210px;">
+        <img class="tarjeta-img" src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&q=80" alt="Ruta de las Flores"/>
+        <div class="tarjeta-overlay">
+          <span class="tarjeta-overlay-badge">Naturaleza</span>
+        </div>
+      </div>
+      <div class="tarjeta-body">
+        <p class="tarjeta-cat">Ruta Turística · Gastronomía</p>
+        <h3 class="tarjeta-titulo">Ruta de las Flores</h3>
+        <p class="tarjeta-desc">Un recorrido de 36 km por pueblos cafetaleros llenos de color, flores, artesanías, gastronomía típica y cascadas escondidas.</p>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-info">📍 Sonsonate</span>
+          <span class="tarjeta-estrellas">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta reveal" data-cat="cultura">
+      <div style="overflow:hidden; height:210px;">
+        <img class="tarjeta-img" src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80" alt="San Salvador"/>
+        <div class="tarjeta-overlay">
+          <span class="tarjeta-overlay-badge">Ciudad</span>
+        </div>
+      </div>
+      <div class="tarjeta-body">
+        <p class="tarjeta-cat">Capital · Urbano</p>
+        <h3 class="tarjeta-titulo">San Salvador</h3>
+        <p class="tarjeta-desc">Una capital vibrante con barrios históricos, vida nocturna, gastronomía de clase mundial y el majestuoso Teatro Nacional del siglo XIX.</p>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-info">📍 San Salvador</span>
+          <span class="tarjeta-estrellas">★★★★☆</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── INFORMACIÓN ─── -->
+<section id="info">
+  <div class="info-wrap">
+    <div class="info-texto">
+      <span class="section-label">Datos del país</span>
+      <h2 class="section-title">El Salvador en números</h2>
+      <p>El Salvador es el país más pequeño y densamente poblado de Centroamérica, pero lo compensa con una riqueza natural y cultural extraordinaria.</p>
+      <p>Con 14 volcanes, costas de clase mundial, sitios arqueológicos mayas y una gastronomía inigualable, es un destino que sorprende a cada paso.</p>
+      <div style="margin-top:28px;">
+        <a href="#galeria" class="btn-primary">Explorar destinos →</a>
+      </div>
+    </div>
+
+    <div class="datos-grid">
+      <div class="dato-card reveal">
+        <div class="dato-icono">🌋</div>
+        <div class="dato-num">14</div>
+        <div class="dato-label">Volcanes</div>
+      </div>
+      <div class="dato-card reveal">
+        <div class="dato-icono">📐</div>
+        <div class="dato-num">21k</div>
+        <div class="dato-label">km² de territorio</div>
+      </div>
+      <div class="dato-card reveal">
+        <div class="dato-icono">🌊</div>
+        <div class="dato-num">321</div>
+        <div class="dato-label">km de costa</div>
+      </div>
+      <div class="dato-card reveal">
+        <div class="dato-icono">👥</div>
+        <div class="dato-num">6.5M</div>
+        <div class="dato-label">habitantes</div>
+      </div>
+      <div class="dato-card reveal">
+        <div class="dato-icono">🏛️</div>
+        <div class="dato-num">2</div>
+        <div class="dato-label">Patrimonios UNESCO</div>
+      </div>
+      <div class="dato-card reveal">
+        <div class="dato-icono">☀️</div>
+        <div class="dato-num">300+</div>
+        <div class="dato-label">días de sol al año</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MAPA INTERACTIVO ─── -->
+<section id="mapa">
+  <span class="section-label">Exploración interactiva</span>
+  <h2 class="section-title">Mapa de Destinos</h2>
+  <p class="section-sub">Haz clic en cada región para descubrir sus atractivos.</p>
+
+  <div class="mapa-wrap">
+    <div class="mapa-container">
+      <!-- SVG estilizado de El Salvador con puntos de destino -->
+      <svg class="mapa-svg" viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- Forma simplificada del territorio -->
+        <defs>
+          <linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1e5f8a;stop-opacity:0.5"/>
+            <stop offset="100%" style="stop-color:#0fa3b1;stop-opacity:0.3"/>
+          </linearGradient>
+        </defs>
+        <path d="M 40 80 Q 80 50 150 60 Q 220 55 300 65 Q 380 60 450 80 Q 470 110 460 150 Q 440 180 400 190 Q 350 210 300 200 Q 260 210 220 195 Q 180 210 140 195 Q 90 185 60 165 Q 30 140 40 80 Z"
+          fill="url(#mapGrad)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+
+        <!-- Línea de costa sur -->
+        <path d="M 60 165 Q 140 195 220 195 Q 260 210 300 200 Q 350 210 400 190"
+          fill="none" stroke="rgba(15,163,177,0.6)" stroke-width="2" stroke-dasharray="4,3"/>
+
+        <!-- Puntos de destino -->
+        <!-- Santa Ana -->
+        <g class="zona-punto" data-id="santa-ana" onclick="activarDestino('santa-ana')">
+          <circle cx="110" cy="100" r="7" fill="var(--dorado)" opacity="0.9"/>
+          <circle cx="110" cy="100" r="14" fill="var(--dorado)" opacity="0.2"/>
+          <text x="110" y="88" text-anchor="middle" fill="white" font-size="9" font-family="Outfit,sans-serif" font-weight="600">Santa Ana</text>
+        </g>
+
+        <!-- Sonsonate -->
+        <g class="zona-punto" data-id="sonsonate" onclick="activarDestino('sonsonate')">
+          <circle cx="85" cy="135" r="7" fill="#0fa3b1" opacity="0.9"/>
+          <circle cx="85" cy="135" r="14" fill="#0fa3b1" opacity="0.2"/>
+          <text x="85" y="123" text-anchor="middle" fill="white" font-size="9" font-family="Outfit,sans-serif">Sonsonate</text>
+        </g>
+
+        <!-- San Salvador -->
+        <g class="zona-punto" data-id="san-salvador" onclick="activarDestino('san-salvador')">
+          <circle cx="230" cy="100" r="9" fill="var(--dorado)" opacity="0.9"/>
+          <circle cx="230" cy="100" r="18" fill="var(--dorado)" opacity="0.2"/>
+          <text x="230" y="87" text-anchor="middle" fill="white" font-size="9" font-family="Outfit,sans-serif" font-weight="700">S. Salvador</text>
+        </g>
+
+        <!-- La Libertad -->
+        <g class="zona-punto" data-id="la-libertad" onclick="activarDestino('la-libertad')">
+          <circle cx="195" cy="160" r="7" fill="#0fa3b1" opacity="0.9"/>
+          <circle cx="195" cy="160" r="14" fill="#0fa3b1" opacity="0.2"/>
+          <text x="195" y="148" text-anchor="middle" fill="white" font-size="9" font-family="Outfit,sans-serif">La Libertad</text>
+        </g>
+
+        <!-- Suchitoto -->
+        <g class="zona-punto" data-id="suchitoto" onclick="activarDestino('suchitoto')">
+          <circle cx="270" cy="80" r="7" fill="#0fa3b1" opacity="0.9"/>
+          <circle cx="270" cy="80" r="14" fill="#0fa3b1" opacity="0.2"/>
+          <text x="270" y="68" text-anchor="middle" fill="white" font-size="9" font-family="Outfit,sans-serif">Suchitoto</text>
+        </g>
+
+        <!-- Costa del Sol -->
+        <g class="zona-punto" data-id="costa-sol" onclick="activarDestino('costa-sol')">
+          <circle cx="300" cy="185" r="7" fill="#0fa3b1" opacity="0.9"/>
+          <circle cx="300" cy="185" r="14" fill="#0fa3b1" opacity="0.2"/>
+          <text x="300" y="173" text-anchor="middle" fill="white" font-size="9" font-family="Outfit,sans-serif">Costa del Sol</text>
+        </g>
+
+        <!-- Título -->
+        <text x="450" y="260" text-anchor="end" fill="rgba(255,255,255,0.3)" font-size="10" font-family="Outfit,sans-serif">El Salvador 🇸🇻</text>
+      </svg>
+    </div>
+
+    <div class="mapa-info-panel" id="mapaPanel">
+      <div class="mapa-destino activo" data-id="santa-ana" onclick="activarDestino('santa-ana')">
+        <h4>🌋 Santa Ana</h4>
+        <p>Hogar del Volcán Santa Ana, el lago de Coatepeque y el Parque Cerro Verde. La región natural más espectacular del país.</p>
+      </div>
+      <div class="mapa-destino" data-id="sonsonate" onclick="activarDestino('sonsonate')">
+        <h4>🌸 Sonsonate</h4>
+        <p>La mítica Ruta de las Flores atraviesa sus pueblos más coloridos: Nahuizalco, Juayúa, Apaneca y Ataco.</p>
+      </div>
+      <div class="mapa-destino" data-id="san-salvador" onclick="activarDestino('san-salvador')">
+        <h4>🏙️ San Salvador</h4>
+        <p>Capital vibrante con historia, gastronomía internacional, vida nocturna y el Mercado Central más animado de CA.</p>
+      </div>
+      <div class="mapa-destino" data-id="la-libertad" onclick="activarDestino('la-libertad')">
+        <h4>🏄 La Libertad</h4>
+        <p>El epicentro del surf salvadoreño. El Tunco, El Zonte y Joya de Cerén son joyas en este departamento costero.</p>
+      </div>
+      <div class="mapa-destino" data-id="suchitoto" onclick="activarDestino('suchitoto')">
+        <h4>🏛️ Suchitoto</h4>
+        <p>El pueblo colonial más fotografiado de El Salvador. Arte, historia y el lago Suchitlán en un solo lugar mágico.</p>
+      </div>
+      <div class="mapa-destino" data-id="costa-sol" onclick="activarDestino('costa-sol')">
+        <h4>🌅 Costa del Sol</h4>
+        <p>La playa familiar por excelencia. Kilómetros de arena dorada y aguas cálidas del Pacífico sur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">🌋</div>
+        <span class="logo-text" style="color:white">El <span>Salvador</span></span>
+      </a>
+      <p>Descubre el país más pequeño de Centroamérica con el mayor corazón. Turismo, cultura, naturaleza y aventura.</p>
+    </div>
+
+    <div class="footer-links">
+      <h5>Destinos</h5>
+      <ul>
+        <li><a href="#galeria">Volcanes</a></li>
+        <li><a href="#galeria">Playas</a></li>
+        <li><a href="#galeria">Pueblos Coloniales</a></li>
+        <li><a href="#galeria">Sitios Arqueológicos</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h5>Información</h5>
+      <ul>
+        <li><a href="#info">Datos del País</a></li>
+        <li><a href="#mapa">Mapa Turístico</a></li>
+        <li><a href="#">Gastronomía</a></li>
+        <li><a href="#">Cómo Llegar</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 El Salvador Turismo · Hecho con ❤️ desde El Salvador</span>
+    <div class="footer-social">
+      <a class="social-btn" href="#" aria-label="Facebook">📘</a>
+      <a class="social-btn" href="#" aria-label="Instagram">📸</a>
+      <a class="social-btn" href="#" aria-label="TikTok">🎵</a>
+      <a class="social-btn" href="#" aria-label="YouTube">▶️</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── JAVASCRIPT ─── -->
+<script>
+  // NAVBAR scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // HAMBURGER menú móvil
+  const hamburger = document.getElementById('hamburger');
+  const nav = document.getElementById('nav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    nav.classList.toggle('abierto');
+  });
+
+  // Cerrar menú al hacer clic en enlace
+  nav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      nav.classList.remove('abierto');
+    });
+  });
+
+  // FILTROS de galería
+  const filtros = document.querySelectorAll('.filtro-btn');
+  const tarjetas = document.querySelectorAll('.tarjeta');
+
+  filtros.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filtros.forEach(b => b.classList.remove('activo'));
+      btn.classList.add('activo');
+
+      const filtro = btn.dataset.filtro;
+      tarjetas.forEach(t => {
+        if (filtro === 'todos' || t.dataset.cat === filtro) {
+          t.classList.remove('oculta');
+        } else {
+          t.classList.add('oculta');
+        }
+      });
+    });
+  });
+
+  // MAPA interactivo
+  function activarDestino(id) {
+    document.querySelectorAll('.mapa-destino').forEach(d => {
+      d.classList.toggle('activo', d.dataset.id === id);
+    });
+  }
+
+  // REVEAL on scroll (Intersection Observer)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
